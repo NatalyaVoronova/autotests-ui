@@ -1,6 +1,9 @@
+import pytest
 from playwright.sync_api import sync_playwright
 
 
+@pytest.mark.regression
+@pytest.mark.registration
 def test_successful_registration():  # Создаем тестовую функцию
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=False)
@@ -29,4 +32,3 @@ def test_successful_registration():  # Создаем тестовую функ�
         page = context.new_page()
 
         page.goto('https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/dashboard')
-
